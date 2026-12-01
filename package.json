@@ -1,0 +1,75 @@
+{
+  "name": "loopgen",
+  "productName": "LOOPGEN",
+  "version": "0.1.0",
+  "description": "Gerador de vídeos em loop para eventos, a partir de texto",
+  "main": "main.js",
+  "author": "Daniel Nunes <https://github.com/NunesDanielPT>",
+  "homepage": "https://github.com/NunesDanielPT/loopgen",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "pt.danielnunes.loopgen",
+    "productName": "LOOPGEN",
+    "executableName": "LOOPGEN",
+    "copyright": "© Daniel Nunes",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LOOPGEN",
+      "uninstallDisplayName": "LOOPGEN",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerLanguages": [
+        "pt_PT"
+      ],
+      "language": "2070",
+      "artifactName": "LOOPGEN-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "NunesDanielPT",
+        "repo": "loopgen",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}
